@@ -26,16 +26,25 @@ class Player():
                     if item_svar == "6":
                         break
                     elif item_svar == str(i+1):
-                        self.inv.pop(i)
+                        gamla = self.inv.pop(i)
                         self.inv.append(item)
+                        self.str = self.str + item.bonus
+                        self.str = self.str - gamla.bonus
                     break
         else:
             self.inv.append(item)
+            self.str = self.str + item.bonus
 
-    def inv_print (self):
-        for i in self.inv:
-            print(i, end=" ")
-    
+    def stat_print (self):
+        print (f"Din hälsa är {self.hp}")
+        print (f"Din styrka är {self.str}")
+        print (f"Du är på våning {self.lvl}")
+        
+        for Item in self.inv:
+            print (f"{Item.name}, ", end="")
+            print (f"{Item.förklaring}, ", end="")
+            print (f" +{Item.bonus}")
+
     def skada(self,antal):
         self.hp = self.hp - antal
 

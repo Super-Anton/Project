@@ -15,7 +15,7 @@ def slow_print (message):
 
 def dörr_text():
     print ("Du möter ett par dörrrar. Vilken vill du gå in i?")
-    print (f"[1] dörr 1\n[2] dörr 2\n[3] dörr 3")
+    print (f"[1] dörr 1\n[2] dörr 2\n[3] dörr 3\n[4] stats")
 
 
 credits =["credits", "", "", "", "proggrammerare:", "", "Anton Alm","", "Ayane Smith", "", "Hanrui Zhang", "", "", "", ]
@@ -43,8 +43,11 @@ lore = """
             Det går inte att ringa din vän för hans mobil dog för 10 minuter sen. 
             
             
-            Du bestämmer dig för att använda trapporna i stället. På vägen upp behöver du navigera farliga situationer med fällor, elaka robotar och svåra val.") #Lore
+            Du bestämmer dig för att använda trapporna i stället. På vägen upp behöver du navigera farliga situationer med fällor, elaka robotar och svåra val. #Lore
         
-            
-
+            monstren ser ut såhär btw:
+                  🤖
+                🫷⬜🫸
+                ⬜⬜⬜
+                🦵  🦵
         """
