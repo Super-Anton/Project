@@ -15,7 +15,7 @@ def slow_print (message):
 
 def dörr_text():
     print ("Du möter ett par dörrrar. Vilken vill du gå in i?")
-    print (f"[1] dörr 1\n[2] dörr 2\n[3] dörr 3\n[4] stats")
+    print (f"[1] Dörr 1\n[2] Dörr 2\n[3] Dörr 3\n[4] Stats")
 
 
 credits =["credits", "", "", "", "proggrammerare:", "", "Anton Alm","", "Ayane Smith", "", "Hanrui Zhang", "", "", "", ]

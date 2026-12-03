@@ -7,20 +7,22 @@ import random
 import time
 import Print_modul
 import Klasser
+from termcolor import colored
 
 
 # Klasser
 spelare = Klasser.Player(1,5,5,[])  #lvl,str,hp,inv
 
 
-laserpistol = Klasser.Item("laserpistol", "Den är miljövänlig för att den går på el. Du kan sjuta ihjäl monster enkelt", 7)
-axe = Klasser.Item("Yxa", "chopp chopp chopp.", 6)
-matkniv = Klasser.Item("matkniv", "Öka din skada med denna vassa egg", 5)
-metallstav = Klasser.Item("metallstav", "stav av metall.", 4)
-bunch_of_cats = Klasser.Item("katter", "Hissande konpanioner som använder sina vassa klor för dig.", 3)
-vapen_som_gör_2_skada = Klasser.Item("Vapen som gör 2 skada", "Det behövs ingen annan förklaring.", 3)
-plastkniv = Klasser.Item("plastkniv", "Bättre än inget... eller så är inget bättre.", 1)
-skit = Klasser.Item("skit.", "Inget är definitivt bättre.", 0)
+laserpistol = Klasser.Item("Laserpistol", "Den är miljövänlig för att den går på el. Du kan sjuta ihjäl monster enkelt", 7, 'orange')
+axe = Klasser.Item("Yxa", "chopp chopp chopp", 6, 'yellow')
+matkniv = Klasser.Item("Matkniv", "Öka din skada med denna vassa egg", 5, 'cyan')
+metallstav = Klasser.Item("Metallstav", "stav av metall", 4, 'blue')
+bunch_of_cats = Klasser.Item("katter", "Hissande konpanioner som använder sina vassa klor för dig", 2, 'green')
+vapen_som_gör_2_skada = Klasser.Item("Vapen som gör 2 skada", "Det behövs ingen annan förklaring", 3, 'blue')
+plastkniv = Klasser.Item("Plastkniv", "Bättre än inget... eller så är inget bättre", 1, 'green')
+skit = Klasser.Item("Skit...", "Inget är definitivt bättre", 0, (123,88,4))
+
 items = [laserpistol, axe, matkniv, metallstav, bunch_of_cats, vapen_som_gör_2_skada, plastkniv, skit]
 
 # Funktioner
@@ -30,8 +32,8 @@ def dice (min,max):
 
 def chest (spelare: Klasser.Player):
     items = [laserpistol, axe, matkniv, metallstav, bunch_of_cats, vapen_som_gör_2_skada, plastkniv, skit]
-    in_chest = ["heal", "strength_bonus", "item"]
-    weight = [2, 1, 7]
+    in_chest = ["heal", "strength_bonus", "Item"]
+    weight = [0, 0, 1] #Sannolikheter saker i kista
     chest_resultat = random.choices(in_chest, weights=weight, k=1) [0]
     if chest_resultat == "heal":
         spelare.hp = spelare.hp + 5
@@ -40,26 +42,27 @@ def chest (spelare: Klasser.Player):
         spelare.str = spelare.str + 2
         print ("Du hittade ett elixir som gav dig 2 str")
     elif chest_resultat == "Item":
-        weight = [1, 2, 3, 4, 5, 5, 2]
-        picked_item = random.choices(items, weights=weight, k=1) [0]
+        weight = [1, 2, 3, 4, 5, 5, 4, 2] #Sannolikeheter över items
+        picked_item = random.choices(items, weights = weight, k=1) [0]
         return(picked_item)
     
 
 def open_door ():
     results = ["Monster", "Trap", "Chest"]
-    weight = [2,3,5]
+    weight = [2,1,1] #Sannolikeheter bakom dörren
     picked_door = random.choices(results, weights=weight, k=1) [0]
     if picked_door == "Monster":
         print ("Det finns en monster bakom dörren. Bakom den ser du trappan till nästa våning.")
     elif picked_door == "Trap":
-        possible_trap = ["Du rörde handtaget och PANG exploderade bomben bakom den. Du tar ", "Det var en elak dörr! Dörren slår dig! Du tar ", "Elkablen ramlade på handtaget och du fick en el-shock. Du tar ", "Så fort du rörde handtaget föll det ner en sten från taket. Du tar ", "Det finns en kista bakom dörren. Du går till kistan. Kistan BITER DIG! Jävla Mimic! du tar ", "Det finns en kista bakom dörren. Du går till kistan. Kistan BITER DIG! Jävla Mimic! du tar ", "Det finns en kista bakom dörren. Du går till kistan. Kistan BITER DIG! Jävla Mimic! du tar "]
-        trap = random.choices(possible_trap, k=1) [0]
+        possible_trap = ["Du rörde handtaget och PANG exploderade bomben bakom den. Du tar ", "Det var en elak dörr! Dörren slår dig! Du tar ", "Elkablen ramlade på handtaget och du fick en el-shock. Du tar ", "Så fort du rörde handtaget föll det ner en sten från taket. Du tar ", "Det finns en kista bakom dörren. Du går till kistan. Kistan BITER DIG! Jävla Mimic! du tar "]
+        weight = [1,1,1,1,2] #Sannolikheter av traps
+        trap = random.choices(possible_trap, weights = weight, k=1) [0]
         Print_modul.slow_print(trap)
         trap_damage = dice (1,5)
         print(f"{trap_damage} skada.")
         spelare.skada(trap_damage)
     elif picked_door == "Chest":
-        Print_modul.slow_print("Det finns en kista bakom dörren. ")
+        Print_modul.slow_print(f"Det finns en kista bakom dörren. \n")
     return (picked_door)
 
 
@@ -137,8 +140,8 @@ while True:  # Det här är ett test
         rum = open_door()
         if rum == "Chest":
             chest_result = chest(spelare)
-            print (chest_result)
             if chest_result in items:
+                chest_result.item_info()
                 spelare.inventory_add(chest_result)
         elif rum == "Monster":
             print (f"Du ser ett läskigt monster. \n Vad vill du göra? \n [1] Slåss \n [2] lämna")

@@ -1,3 +1,7 @@
+import time
+import Print_modul
+from termcolor import colored
+
 #Klasser
 class Player():
     def __init__(self,lvl,str,hp,inv):
@@ -18,14 +22,19 @@ class Player():
             print ("Ditt inventory är fullt, vad vill du ta bort?")
             for i in self.inv:
                 j = self.inv.index(i) + 1
-                print (f"[{j}], {i}, ")
+                print (f"[{j}], {i.item_info()}, ")
             print ("[6] Släng din nya pryl")
             while True:
                 item_svar = input("")
+                try:
+                    int_item_svar = int(item_svar)
+                except:
+                    print("Du måste skriva siffror")
+
                 for i in range (0,6):
-                    if item_svar == "6":
+                    if int_item_svar == 6:
                         break
-                    elif item_svar == str(i+1):
+                    elif int_item_svar == str(i+1):
                         gamla = self.inv.pop(i)
                         self.inv.append(item)
                         self.str = self.str + item.bonus
@@ -57,15 +66,15 @@ class Player():
             return self.hp
 
 class Item():
-    def __init__(self, name, förklaring, bonus):
+    def __init__(self, name, förklaring, bonus, color):
         self.name = name
         self.förklaring = förklaring
         self.bonus = bonus
+        self.color = color
         
     def item_info(self):
-        print(f"{self.name}")
-        print(f"{self.förklaring}")
-        print(f"Du får +{self.bonus} till din STR")
-
-    def return_name(self):
-        return (self.name)
+        print(colored(f"{self.name}, ", self.color), end="")
+        time.sleep(0.4)
+        print(f"{self.förklaring}, ",end="")
+        time.sleep(0.4)
+        print (f"+{self.bonus} STR")
