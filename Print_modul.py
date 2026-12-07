@@ -11,7 +11,7 @@ def start_test():
 def slow_print (message):
     for i in message:
         print (i, end="", flush=True)
-        time.sleep(0.1)
+        time.sleep(0.05)
 
 def dörr_text():
     print ("Du möter ett par dörrrar. Vilken vill du gå in i?")
@@ -21,33 +21,26 @@ def dörr_text():
 credits =["credits", "", "", "", "proggrammerare:", "", "Anton Alm","", "Ayane Smith", "", "Hanrui Zhang", "", "", "", ]
 
 lore = """
-            Du och din vän utforskade en gammal övergiven fabrik, för att hitta användbara delar av hårdvaror. 
-            
-            
-            
-            Din vän hittade en fungerande hiss som går hela vägen upp till högsta våningen.
-            
-            
+Du och din vän utforskade en gammal övergiven fabrik, för att hitta användbara delar av hårdvaror. 
 
-            Han gick på hissen och tryckte på våning 10.
-            
+Din vän hittade en fungerande hiss som går hela vägen upp till högsta våningen.
 
+Han gick på hissen och tryckte på våning 10.
+
+Du behövde knyta dina skor, så du låter din vän åka upp i förväg. 
             
-            Du behövde knyta dina skor, så du låter din vän åka upp i förväg. 
+Men hissen kom aldrig tillbaka från våning 10.             
             
-            
-            
-            Men hissen kom aldrig tillbaka från våning 10. 
-            
-            
-            Det går inte att ringa din vän för hans mobil dog för 10 minuter sen. 
-            
-            
-            Du bestämmer dig för att använda trapporna i stället. På vägen upp behöver du navigera farliga situationer med fällor, elaka robotar och svåra val. #Lore
-        
+Det går inte att ringa din vän för hans mobil dog för 10 minuter sen. 
+
+Du bestämmer dig för att använda trapporna i stället. På vägen upp behöver du navigera farliga situationer med fällor, elaka robotar och svåra val. #Lore
+
             monstren ser ut såhär btw:
                   🤖
-                🫷⬜🫸
+                🫷 ⬜🫸
                 ⬜⬜⬜
                 🦵  🦵
         """
+
+
+winst_lore = "Du rädade din vän och lever lyckliga i alla era dagar (Jag är inte bra på att skriva historier)"

@@ -11,8 +11,8 @@ from termcolor import colored
 
 
 # Klasser
-spelare = Klasser.Player(1,5,5,[])  #lvl,str,hp,inv
-
+spelare = Klasser.Player(9,50000,5,[])  #lvl,str,hp,inv
+antal_dappar = 0 
 
 laserpistol = Klasser.Item("Laserpistol", "Den är miljövänlig för att den går på el. Du kan sjuta ihjäl monster enkelt", 7, 'orange')
 axe = Klasser.Item("Yxa", "chopp chopp chopp", 6, 'yellow')
@@ -33,7 +33,7 @@ def dice (min,max):
 def chest (spelare: Klasser.Player):
     items = [laserpistol, axe, matkniv, metallstav, bunch_of_cats, vapen_som_gör_2_skada, plastkniv, skit]
     in_chest = ["heal", "strength_bonus", "Item"]
-    weight = [0, 0, 1] #Sannolikheter saker i kista
+    weight = [1, 2, 1] #Sannolikheter saker i kista (behövs ändras)
     chest_resultat = random.choices(in_chest, weights=weight, k=1) [0]
     if chest_resultat == "heal":
         spelare.hp = spelare.hp + 5
@@ -42,14 +42,14 @@ def chest (spelare: Klasser.Player):
         spelare.str = spelare.str + 2
         print ("Du hittade ett elixir som gav dig 2 str")
     elif chest_resultat == "Item":
-        weight = [1, 2, 3, 4, 5, 5, 4, 2] #Sannolikeheter över items
+        weight = [1, 2, 3, 4, 5, 4, 5, 2] #Sannolikeheter över items
         picked_item = random.choices(items, weights = weight, k=1) [0]
         return(picked_item)
     
 
 def open_door ():
     results = ["Monster", "Trap", "Chest"]
-    weight = [2,1,1] #Sannolikeheter bakom dörren
+    weight = [2,1,3] #Sannolikeheter bakom dörren (1,1,2)
     picked_door = random.choices(results, weights=weight, k=1) [0]
     if picked_door == "Monster":
         print ("Det finns en monster bakom dörren. Bakom den ser du trappan till nästa våning.")
@@ -61,6 +61,9 @@ def open_door ():
         trap_damage = dice (1,5)
         print(f"{trap_damage} skada.")
         spelare.skada(trap_damage)
+        if spelare.hp <= 0:
+            Print_modul.slow_print("Du Dog eyyyyy fucking lossser ez - Trap (troligen)")
+            sys.exit()
     elif picked_door == "Chest":
         Print_modul.slow_print(f"Det finns en kista bakom dörren. \n")
     return (picked_door)
@@ -71,21 +74,38 @@ def create_monster(spelare: Klasser.Player):
     return monster_str
 
 
-def fight(spelare: Klasser.Player, monster_str):
-    print (monster_str)
-    print(spelare.str)
+def fight(spelare: Klasser.Player, monster_str, antal_dappar):
     if monster_str < spelare.str:
         print ("Du besegra monstret! Gå upp för trappan för att rädda ditt vän nu.")
         spelare.lvlup()
         if spelare.lvl == 10:
-            print ("Lore typw shiiiiiii")
+            print (Print_modul.winst_lore)
+            if(antal_dappar > 0):
+                print("Glenn följer också med!")
             sys.exit()
-    elif monster_str - spelare.str < 2:
+    elif monster_str > spelare.str:
         print (f"Nästan! den var bara lite starkare än dig. Du tar {monster_str-spelare.str} skada.")
         spelare.hp -= (monster_str - spelare.str)
         if spelare.hp <= 0:
             print ("Du Dog eyyyyy fucking lossser ez - monstret (troligen)")
             sys.exit()
+    elif monster_str == spelare.str:
+        if(antal_dappar == 0):
+            Print_modul.slow_print("Du stirrar på monstret som stirrar tillbaka... ")
+            time.sleep(0.1)
+            Print_modul.slow_print("Ni dappar så att det låter över hela våningen.")
+            time.sleep(0.1)
+            Print_modul.slow_print("Du blev kompis med monstret Glenn, och monstret låter dig gå upp för trappan!")
+            time.sleep(0.1)
+            Print_modul.slow_print("Men tyvvär så rasade trappan sönder när ni dappade.")
+            time.sleep(0.1)
+            Print_modul.slow_print("Du får hitta en annan trappa")
+            antal_dappar = antal_dappar + 1
+        else:
+            Print_modul.slow_print("Det var Glenn!")
+            Print_modul.slow_print("Du dappade Glenn, trappan rasade, du får hitta en ny trappa.")
+            antal_dappar = antal_dappar + 1
+            
 
     elif monster_str - spelare.str < 4:
         print (f"Oof, Den var mycket starkare än dig. Du tar {monster_str - spelare.str} skada.")
@@ -114,8 +134,10 @@ def try_int (sträng):
 #HuvudProgram
 # Start meny
 
-Print_modul.start_test()
+
+
 while True:
+    Print_modul.start_test()
     svar_start = input ("")
     svar_start = try_int(svar_start)
     if svar_start == 1:
@@ -124,7 +146,7 @@ while True:
         Print_modul.slow_print(Print_modul.lore)
     elif svar_start == 3:
         for i in Print_modul.credits:
-            print(Print_modul.credits[i])
+            print(i)
             time.sleep(0.2)
     elif svar_start == 4:
         print ('"Only winning move is not to play - tzun szu"')
@@ -148,7 +170,7 @@ while True:  # Det här är ett test
             monster_svar = input ("")
             monster_svar == try_int(monster_svar)
             if monster_svar == "1":
-                fight(spelare,create_monster(spelare))
+                fight(spelare,create_monster(spelare), antal_dappar)
             elif monster_svar == "2":
                 print("Du lämnade rummet och kände hur den ändrades bakom dig.")
     elif svar_dörr == "4":  # Denna del funkar

@@ -19,27 +19,30 @@ class Player():
 
     def inventory_add (self,item):
         if len(self.inv) == 5:
+            utskrifts_ordning = 1
             print ("Ditt inventory är fullt, vad vill du ta bort?")
             for i in self.inv:
-                j = self.inv.index(i) + 1
-                print (f"[{j}], {i.item_info()}, ")
+                print(f"[{utskrifts_ordning}], ", end="")
+                print (f"{i.item_info()}, ")
+                utskrifts_ordning = utskrifts_ordning + 1
             print ("[6] Släng din nya pryl")
             while True:
                 item_svar = input("")
                 try:
                     int_item_svar = int(item_svar)
+                    break
                 except:
                     print("Du måste skriva siffror")
 
-                for i in range (0,6):
-                    if int_item_svar == 6:
-                        break
-                    elif int_item_svar == str(i+1):
-                        gamla = self.inv.pop(i)
-                        self.inv.append(item)
-                        self.str = self.str + item.bonus
-                        self.str = self.str - gamla.bonus
+            for i in range (0,6):
+                if int_item_svar == 6:
                     break
+                elif int_item_svar == i+1:
+                    gamla = self.inv.pop(i)
+                    self.inv.append(item)
+                    self.str = self.str + item.bonus
+                    self.str = self.str - gamla.bonus
+                break
         else:
             self.inv.append(item)
             self.str = self.str + item.bonus
