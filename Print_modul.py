@@ -1,4 +1,5 @@
 import time
+import pyfiglet #ska laddas ner sen
 
 def start_test():
     print ("Välkommen till vårat spel")
@@ -44,3 +45,6 @@ Du bestämmer dig för att använda trapporna i stället. På vägen upp behöve
 
 
 winst_lore = "Du rädade din vän och lever lyckliga i alla era dagar (Jag är inte bra på att skriva historier)"
+
+
+Title = pyfiglet.figlet_format("THE ABANDONED FACTORY")

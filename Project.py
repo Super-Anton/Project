@@ -11,7 +11,7 @@ from termcolor import colored
 
 
 # Klasser
-spelare = Klasser.Player(9,50000,5,[])  #lvl,str,hp,inv
+spelare = Klasser.Player(1,5,10,[])  #lvl,str,hp,inv
 antal_dappar = 0 
 
 laserpistol = Klasser.Item("Laserpistol", "Den är miljövänlig för att den går på el. Du kan sjuta ihjäl monster enkelt", 7, 'orange')
@@ -133,7 +133,7 @@ def try_int (sträng):
 
 #HuvudProgram
 # Start meny
-
+print(Print_modul.Title)
 
 
 while True:
